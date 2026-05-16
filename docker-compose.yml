@@ -36,12 +36,12 @@ services:
       GOTRUE_DB_DATABASE_URL: postgresql://supabase_admin:your-super-secret-password-for-supabase-db@db:5432/postgres
       GOTRUE_SITE_URL: http://localhost:3000
       GOTRUE_URI_ALLOW_LIST: "*"
-      GOTRUE_DISABLE_SIGNUP: false
+      GOTRUE_DISABLE_SIGNUP: "false"
       GOTRUE_JWT_SECRET: your-super-secret-jwt-token-with-at-least-32-characters-long
       GOTRUE_JWT_EXP: 3600
       GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
-      GOTRUE_EXTERNAL_EMAIL_ENABLED: true
-      GOTRUE_MAILER_AUTOCONFIRM: true
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
       GOTRUE_SMTP_HOST: inbucket
       GOTRUE_SMTP_PORT: 2500
       GOTRUE_SMTP_USER: ""
@@ -59,7 +59,7 @@ services:
 
   # Supabase REST API
   rest:
-    image: supabase/postgrest:v12.0.1
+    image: postgrest/postgrest:latest
     container_name: supabase-rest
     restart: unless-stopped
     depends_on:
@@ -181,26 +181,5 @@ services:
     container_name: todo-nginx
     restart: unless-stopped
     depends_on:
-      - todo-backend
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./ssl:/etc/nginx/ssl:ro
-      - ./frontend:/usr/share/nginx/html:ro
-    healthcheck:
-      test: curl -f http://localhost/health || exit 1
-      interval: 30s
-      timeout: 10s
-      retries: 3
-
-volumes:
-  db_data:
-    driver: local
-  storage_data:
-    driver: local
-
-networks:
-  default:
-    name: supabase_network
+      todo-backend:
+        condition: service_healthy

@@ -92,3 +92,4 @@ typings/
 supabase/.branches/
 supabase/.temp/
 supabase/logs/
+volumes/

@@ -29,7 +29,6 @@ const fetchTasks = async () => {
     });
     
     console.log("Response status:", response.status);
-    console.log("Response headers:", response.headers);
     
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}`);
@@ -60,9 +59,8 @@ const fetchTasks = async () => {
     }
   } catch (err) {
     console.error("Error fetching tasks:", err);
-    console.error("Full error details:", err.stack);
     
-    // Show more detailed error in UI
+    // Show error in UI
     const errorMsg = document.createElement('div');
     errorMsg.style.cssText = 'background: #fee; color: #c00; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #fcc;';
     errorMsg.innerHTML = `<strong>Error:</strong> ${err.message}<br><small>Check console for details</small>`;
@@ -100,7 +98,6 @@ const addTask = async () => {
     });
     
     console.log("Response status:", response.status);
-    console.log("Response headers:", response.headers);
     
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -138,10 +135,17 @@ const deleteTask = async (taskId) => {
   
   try {
     console.log("Deleting task:", taskId);
+    console.log("Request URL:", `${API_BASE_URL}/todos/${taskId}`);
     
     const response = await fetch(`${API_BASE_URL}/todos/${taskId}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      }
     });
+    
+    console.log("Response status:", response.status);
     
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
